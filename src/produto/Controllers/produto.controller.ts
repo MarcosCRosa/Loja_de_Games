@@ -27,13 +27,13 @@ export class ProdutoController{
     }
 
     @Put()
-    @HttpCode(HttpStatus.OK)
+    @HttpCode(HttpStatus.ACCEPTED)
     update(@Body()produto:Produto): Promise<Produto> {
         return this.produtoService.updateProduto(produto);
     }
     
     @Delete('/:id')
-    @HttpCode(HttpStatus.OK)
+    @HttpCode(HttpStatus.NO_CONTENT)
     delete(@Param('id',ParseIntPipe )id:number):Promise<DeleteResult> {
     return this.produtoService.deleteProduto(id);
     }

@@ -14,12 +14,15 @@ export class ProdutoService {
     ){}
 
     async findAll(): Promise<Produto[]>{
-        return await this.ProdutoRepository.find()
+        return await this.ProdutoRepository.find({
+            relations:['categoria'],
+        })
     }
 
     async findById(id: number): Promise<Produto> {
         const produto = await this.ProdutoRepository.findOne({
-            where:{id}
+            where:{id},
+            relations:['categoria'],
         });
         if(!produto){
             throw new HttpException(
@@ -49,22 +52,12 @@ export class ProdutoService {
    }
 
    async updateProduto(produto:Produto):Promise<Produto>{
-    const buscarProduto = await this.findById(produto.id);
-
-    if(!buscarProduto){
-        throw new HttpException('Não existe um produto com esse id',HttpStatus.BAD_REQUEST);
-    }
-
+    await this.findById(produto.id);
     return await this.ProdutoRepository.save(produto);
    }
 
    async deleteProduto(id:number):Promise<DeleteResult>{
-    const buscarId = await this.findById(id)
-
-    if(!buscarId){
-        throw new HttpException('O id do produto não foi encontrado',HttpStatus.BAD_REQUEST)
-    }
-
+    await this.findById(id) 
     return await this.ProdutoRepository.delete(id)
    }
 }

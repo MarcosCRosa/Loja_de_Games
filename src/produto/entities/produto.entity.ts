@@ -1,5 +1,5 @@
 import { IsNotEmpty } from "class-validator";
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Categoria } from "../../categoria/entities/categoria.entity";
 
 @Entity({name:"tb_produto"})
@@ -20,10 +20,11 @@ export class Produto {
     @Column({default: 0})
     quantidade: number;
 
-    @Column({name: "data"})
+    @UpdateDateColumn({name: "data"})
     data: Date;
 
-    @ManyToOne(()=>Categoria,categoria => categoria.produtos,{nullable:false})
+    @ManyToOne(()=>Categoria,categoria => categoria.produtos,{nullable:true,cascade:true})
     @JoinColumn({name:"categoria_id"})
     categoria: Categoria;
+    
 }
